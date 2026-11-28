@@ -8,7 +8,7 @@ export default function ProjectCard({ project, index }) {
   return (
     <Link className="project-card" to={projectPath(project)}>
       <div className="project-card__image media-tint">
-        <Picture src={project.cover} alt={project.alt} loading={index < 3 ? 'eager' : 'lazy'} sizes="(max-width: 500px) 92vw, (max-width: 780px) 46vw, 30vw" />
+        <Picture src={project.cover} alt={project.alt} loading={index < 3 ? 'eager' : 'lazy'} priority={index === 0} sizes="(max-width: 500px) 92vw, (max-width: 780px) 46vw, 30vw" />
         <div className="project-card__caption">
           {project.year && <span className="project-card__year type-numerical-lg">{project.year}</span>}
           <h3>{project.title}</h3>
