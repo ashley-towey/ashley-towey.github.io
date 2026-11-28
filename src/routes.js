@@ -10,12 +10,18 @@ const suffix = ` | ${site.name}`;
 // write each page's <head>.
 export function routeMeta(pathname) {
   const path = pathname.replace(/\/+$/, '') || '/';
-  if (path === '/') return { title: `Selected Work${suffix}`, description: site.description };
+  const image = shareImage(site.shareImage);
+  // The home page leads with the name: it's what shows when someone searches for it.
+  if (path === '/') return { title: `${site.name} | ${site.role}`, description: site.description, image };
   if (path === '/about') {
-    return { title: `Contact Me${suffix}`, description: 'Say hello. Get in touch.' };
+    return {
+      title: `Contact${suffix}`,
+      description: `Get in touch with ${site.name}, a ${site.role.toLowerCase()} based in London, about new projects, roles and collaborations.`,
+      image,
+    };
   }
   if (path === '/experiments') {
-    return { title: `Experiments${suffix}`, description: `Experiments, prototypes and self-initiated projects by ${site.name}.` };
+    return { title: `Experiments${suffix}`, description: `Experiments, prototypes and self-initiated projects by ${site.name}.`, image };
   }
   if (path === '/design-system') {
     return { title: `Design System${suffix}`, description: `The colours, type, components and motion that build this site, shown live.` };
