@@ -388,9 +388,10 @@ test('clicking a dot in the footer wordmark turns it orange, and clicking again 
 });
 
 describe('design system page', () => {
-  test('the footer links to it and marks it as the current page', () => {
+  test('the footer copyright quietly links to it and marks it as the current page', () => {
     renderAt('/design-system/');
-    const link = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Design system' });
+    const link = within(screen.getByRole('contentinfo')).getByRole('link', { name: 'Designed' });
+    expect(link.closest('p')).toHaveTextContent(/^© Ashley Towey\. Designed \d{4}\.$/);
     expect(link).toHaveAttribute('href', '/design-system/');
     expect(link).toHaveAttribute('aria-current', 'page');
   });

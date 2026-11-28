@@ -175,9 +175,17 @@
   gap: 14px;
 }
 
+/* "Designed" links to the design system page. It looks like the text
+   around it until hovered, like the "All projects" link. */
+.site-footer__secret { color: inherit; text-decoration: none; text-underline-offset: .2em; }
+.site-footer__secret:hover,
+.site-footer__secret:focus-visible { text-decoration: underline; }
+
 .site-footer__copyright {
   position: relative;
   z-index: 1;
+  margin: 0;
+  text-align: right; /* wraps onto two lines on phones */
   grid-column: 2;
   grid-row: 2;
   align-self: center;

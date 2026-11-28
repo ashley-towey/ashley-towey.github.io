@@ -1,3 +1,4 @@
+import { NavLink } from 'react-router-dom';
 import ButtonLink from './ButtonLink';
 import DotWordmark from './DotWordmark';
 import DotDance from './easter-eggs/DotDance'; // easter egg: remove with the line below
@@ -10,14 +11,16 @@ export default function Footer() {
         <ButtonLink variant="secondary" to="/">Portfolio</ButtonLink>
         <ButtonLink variant="secondary" to="/experiments/">Experiments</ButtonLink>
         <ButtonLink variant="secondary" to="/about/">Contact me</ButtonLink>
-        <ButtonLink variant="secondary" to="/design-system/">Design system</ButtonLink>
       </nav>
       <div className="site-footer__aside">
         {site.socials.map((social) => (
           <ButtonLink key={social.label} variant="secondary" href={social.href} target="_blank" rel="noreferrer">{social.label}</ButtonLink>
         ))}
       </div>
-      <span className="site-footer__copyright caption-2">© {new Date().getFullYear()}</span>
+      {/* "Designed" quietly links to the design system page. */}
+      <p className="site-footer__copyright type-body">
+        © {site.name}. <NavLink className="site-footer__secret" to="/design-system/">Designed</NavLink> {new Date().getFullYear()}.
+      </p>
       {/* A huge, faint dot-matrix wordmark, cropped by the bottom of the page. */}
       <div className="site-footer__art">
         <DotWordmark />
