@@ -41,7 +41,7 @@ export default function Project() {
           </div>
         </div>
         <div className="project-intro__hero">
-          <Picture src={hero.src} alt={hero.alt} loading="eager" sizes="(max-width: 780px) 92vw, 60vw" />
+          <Picture src={hero.src} alt={hero.alt} priority sizes="(max-width: 780px) 92vw, 60vw" />
         </div>
       </section>
       <ProjectBlocks project={project} />
